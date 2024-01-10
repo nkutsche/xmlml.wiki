@@ -1,8 +1,10 @@
+# The X(ML)² Project
+
 The X(ML)² - or XmlML - structure enables to work on an XML document nodes (XDM tree) but also enables to reconstruct each character of the origin XML syntax. 
 
 The project provides an XML parser, serializer and XDM tree converter as XSLT function library.
 
-### Sample
+## Sample
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -64,3 +66,15 @@ The above XML is parsed to the following XmlML tree:
     </element>
 </document>
 ```
+
+## Integration
+
+Tbd.
+
+## Function API
+
+Tbd.
+
+## Structure Details and More Samples
+
+Tbd.
