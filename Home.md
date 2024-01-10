@@ -181,7 +181,7 @@ Receives one or more XmlML nodes provided as argument `$nodes` and returns a str
 
 ### Function `mlml:parse-external-dtd`
 
-Parses a DTD file provided by `$href` argument and returns a tree describing the DTD content. The RelaxNG schema [dtdml.rnc]() describes the returned structure.
+Parses a DTD file provided by `$href` argument and returns a tree describing the DTD content. The RelaxNG schema [dtdml.rnc](https://github.com/nkutsche/xmlml/blob/main/src/main/resources/rnc/dtdml.rnc) describes the returned structure.
 
 The second argument `$pubId` can be used to provide a public identifier. A configured entity resolver may use the public identifier for lookup of the effective resource of the DTD file.
 
