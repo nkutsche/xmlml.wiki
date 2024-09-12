@@ -216,7 +216,7 @@ Configures if text nodes which contains only whitespace characters (`x9`, `x10`,
 * Type: `xs:boolean`
 * Default: detected by underlying Xerces configuration
 
-TBD.
+*NOT IMPLEMENTED YET.*
 
 #### mlml:EXPAND-DEFAULT-ATTRIBUTES
 
@@ -224,7 +224,7 @@ TBD.
 * Type: `xs:boolean`
 * Default: detected by underlying Xerces configuration
 
-TBD.
+*NOT IMPLEMENTED YET.*
 
 #### mlml:URI_RESOLVER
 
@@ -262,7 +262,15 @@ The entity resolver must be a function which expects two arguments from type `xs
 * Type: `xs:boolean`
 * Default: detected by underlying Xerces configuration
 
-TBD.
+It is allowed to insert processing instructions into the internal subset of a doctype declartion.
+
+```xml
+<!DOCTYPE root [
+<?inline-dtd-pi?>
+]>
+```
+
+If the value of the feature `$mlml:IGNORE-INLINE-DTD-PIS` is `true` these PIs are ignored. Otherwise they are recognized as children of the root node.
 
 #### mlml:CUSTOM-STRUCTUR-ELEMENTS
 
