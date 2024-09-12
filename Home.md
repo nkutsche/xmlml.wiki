@@ -136,7 +136,7 @@ The following functions are provided by the X(ML)² XSLT Package:
 
 mlml:parse($href as xs:string) as element(mlml:document)
 mlml:parse($href as xs:string, $config as map(*)) as element(mlml:document)
-mlml:doc($xmlml-documuent as element(mlml:document)) as document-node()
+mlml:doc($xmlml-document as element(mlml:document)) as document-node()
 mlml:as-node($node as element()) as node()?
 mlml:serialize($xmlml-document as element(mlml:document)) as xs:string
 mlml:serialize-node($nodes as element()*) as xs:string
@@ -155,13 +155,13 @@ The following namespaces binding was used:
 
 ### Function `mlml:parse`
 
-Parses an XML file provided by `$href` argument and returns the mlml:document root element of the corresponding X(ML)² tree.
+Parses an XML file provided by `$href` argument and returns the `mlml:document` root element of the corresponding X(ML)² tree.
 
 With an optional second argument `$config` a configuration map can be provided. See [Configuration section](https://github.com/nkutsche/xmlml/wiki#configuration) for more details. If the second argument is ommitted the default config is detected. Providing an empty map (`map{}`) has the same effect.
 
 ### Function `mlml:doc`
 
-Converts a `mlml:document` element provided as argument `$xmlml-documuent` to an equivalent XDM document-node. 
+Converts a `mlml:document` element provided as argument `$xmlml-document` to an equivalent XDM document-node. 
 
 *Note:* The current implementation is not deterministic: if the function is called twice with the same XmlML document as input, it will create every time a new XDM document node. That means that `mlml:doc($xmlml) is mlml:doc($xmlml)` will always be `false`.
 
@@ -173,7 +173,7 @@ Converts one or more XmlML nodes provided as argument `$nodes` to equivalent XDM
 
 ### Function `mlml:serialize`
 
-Receives a `mlml:document` element provided as argument `$xmlml-documuent` and returns the serialized document as string.
+Receives a `mlml:document` element provided as argument `$xmlml-document` and returns the serialized document as string.
 
 ### Function `mlml:serialize-node`
 
@@ -189,7 +189,7 @@ With an optional third argument `$config` a configuration map can be provided. S
 
 ## Configuration
 
-The parser config is a XDM map from type `map(xs:QName, item()*)`. Each available feature is detected by a specific qualified name. The namespace is alway `http://www.nkutsche.com/xmlml/parser/features/` (prefix `mlpf`). Any feature name is also available as global variable with the `final` visibility. Thereby the variable name of the feature `mlpf:EXAMPLE-FEATURE` is `mlml:EXAMPLE-FEATURE`.  
+The parser config is an XDM map from type `map(xs:QName, item()*)`. Each available feature is detected by a specific qualified name. The namespace is alway `http://www.nkutsche.com/xmlml/parser/features/` (prefix `mlpf`). Any feature name is also available as global variable with the `final` visibility. Thereby the variable name of the feature `mlpf:EXAMPLE-FEATURE` is `mlml:EXAMPLE-FEATURE`.  
 
 ### Default Config
 
