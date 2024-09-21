@@ -320,4 +320,173 @@ Log level of the parser log messages.
 
 ## Structure Details and More Samples
 
-Tbd.
+### Root Element Level
+
+The root element `document` represents the document node of the XML document. It (may) has the following attributes:
+
+| Attribute | Required | Description |
+|---|---|---|
+| `document-uri` | no | The origin URI which was provided to the parser to parse the document. |
+| `id` | yes | An ID which is unique for the `document-uri` (see above) in the current XSLT process. The ID can be used to detect identity of two documents. |
+| `xml:base` | no | This is the BaseURI of the document, provided by the URI Resolver (see [mlml:URI_RESOLVER](./#mlmluri_resolver)). By default this is equal to the `document-uri` attribute. |
+| `line-feed-format` | no | Specifies the line feed format of the serialized document. Allowed values are `n`, `r` and `rn`. |
+
+#### Line feed format
+
+Line feeds are represented with different characters on different systems. In XML they are usually normalized. That's why the X(ML)² grammatic only has a generic way to represent a line feed (`<nl>` element or `nl` attribute, see also [Non-relevant Whitespace](./#non-relevant_whitespace)). To preserve the original line feed format the root element has a `line-feed-format` attribute. The table below maps the values of this attribute to the origin character:
+
+| Attribute value | Line feed character |
+|---|---|
+| `n` | `xA` |
+| `r` | `xD` |
+| `rn` | `xD``xA` |
+
+The choosen line feed format is detected by the content, not by the environment system. For the unusual case that a document contains line feeds in different formats the `<nl>` element is allowed to overwrite the document line feed format by an own `line-feed-format` attribute.  
+
+
+### Non-relevant Whitespace
+
+The following characters are meant when we are talking about whitespace:
+
+* Space (`x20`)
+* Tabulator (`x9`)
+* Line feed (`xA`, `xD` or `xD``xA`)
+
+The XML syntax allows at several places whitespace which is not represented in the XDM tree. 
+
+Samples are:
+
+* outside of the root element
+* in the XML declaration between the psudo attributes
+* inside of element tags: after the name or or between attributes
+* ...
+
+Whitespace which is not represented in the XDM tree is represented in the X(ML)² tree as `ws` elements.
+
+There are two ways of using the `ws` element:
+
+1. Simple: The `ws` element has one of the attributes `space` (`x20`), `tab` (`x9`) or `nl` (line feed). The attribute value indicates with an integer how many consecutive characters are represented.
+1. Mixed: The `ws` element contains one or more child elements of `<space>` (`x20`), `<tab>` (`x9`) or `<nl>`. Each element may have an attribute `amount` indicates with an integer how many consecutive characters are represented. The default value of the `amount` attribute is `1`.
+
+Samples:
+
+Origin XML  
+
+```xml
+   
+		<root   ></root>
+```
+
+The document starts with three spaces followed by a line feed (`xA`) and two tabulators. The element name in the start tag of the root element is followed by three spaces. 
+
+That would be the X(ml)² representation of the above document:
+
+```xml
+<document ... line-feed-format="n">
+    <ws>
+        <space amount="3"/>
+        <nl/>
+        <tab amount="2"/>
+    </ws>
+    <element>
+        <name>root</name>
+        <!-- ... -->
+        <ws space="3"/>
+    </element>
+</document>
+```
+
+### Elements
+
+The element `<element>` represents an element in the X(ml)² tree. The following special details are worth mentioning.
+
+
+#### Element QName
+
+If the element name is prefixed it is resolved in the namespace context of the `<name>` element. 
+
+Origin XML:
+
+```xml
+<nk:root xmlns:nk="http://www.nkutsche.com"></nk:root>
+```
+
+Element in the X(ml)² representation:
+
+```xml
+<element xmlns:nk="http://www.nkutsche.com">
+    <name>nk:root</name>
+    <!-- ... -->
+</element>
+```
+
+For the case that the element name is unprefixed but not in the default namespace the `<element>` knows an attribute `element-default-namespace`. This is applied to the unprefixed element name. 
+
+Origin XML:
+
+```xml
+<root xmlns="http://www.nkutsche.com"></root>
+```
+
+Element in the X(ml)² representation:
+
+```xml
+<element element-default-namespace="http://www.nkutsche.com">
+    <name>root</name>
+    <!-- ... -->
+</element>
+```
+
+The `element-default-namespace` attribute is also inheried to all descendant elements as long as it is not overwritten.
+
+#### End-tag of the Element
+
+The end tag of an element has usually no representation in the X(ml)² tree. If the closing tag of an empty element is collapsed this is marked by the attribute `collapsed="true"`.
+
+Origin XML:
+
+```xml
+<root/>
+```
+
+Element in the X(ml)² representation:
+
+```xml
+<element collapsed="true">
+    <name>root</name>
+    <!-- ... -->
+</element>
+```
+
+In the most other cases the end tag can be derived by the element name. Only if the element name has a whitespace suffix must this be represented. Therefor the `<element>` can have a `<close-tag-space>` as last child which contains exactly one `<ws>` element. 
+
+Origin XML:
+
+```xml
+<root></root   >
+```
+
+Element in the X(ml)² representation:
+
+```xml
+<element>
+    <name>root</name>
+    <!-- ... -->
+    <close-tag-space>
+        <ws space="3"/>
+    </close-tag-space>
+</element>
+```
+
+#### Element content
+
+Any child nodes of the element (this excludes attribute and namespace nodes) are wrapped into a `content` element.
+
+The attribute `space` provides the information about whitespace handling of the child text nodes. If the value is `preserve` the whitespace in the content must be represented as text nodes. If the value is `skip` the whitespace is converted to [non-relevant whitespace](./#non-relevant_whitespace).
+
+The X(ml)² parser detects the whitespace handling on several criteria:
+
+1. The feature [mlml:CUSTOM-STRUCTUR-ELEMENTS](./#mlmlcustom-structur-elements)
+1. The `xml:space` attribute
+1. The feature [mlml:STRIP-WHITESPACE](./#mlmlstrip-whitespace)
+1. The DTD content model of the element (is `#PCDATA` allowed?)
