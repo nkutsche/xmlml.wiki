@@ -1,4 +1,3 @@
-# Integration
 
 This project uses the [XSLT Package Handler](https://github.com/nkutsche/xslt-package-handler). 
 

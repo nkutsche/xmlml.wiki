@@ -1,6 +1,4 @@
 
-# Configuration
-
 The parser config is an XDM map from type `map(xs:QName, item()*)`. Each available feature is detected by a specific qualified name. The namespace is alway `http://www.nkutsche.com/xmlml/parser/features/` (prefix `mlpf`). Any feature name is also available as global variable with the `final` visibility. Thereby the variable name of the feature `mlpf:EXAMPLE-FEATURE` is `mlml:EXAMPLE-FEATURE`.  
 
 ## Default Config

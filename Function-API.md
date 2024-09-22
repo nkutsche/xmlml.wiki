@@ -1,5 +1,3 @@
-# Function API
-
 The following functions are provided by the X(ML)² XSLT Package:
 
 ```xquery
