@@ -165,6 +165,8 @@ Converts a `mlml:document` element provided as argument `$xmlml-document` to an 
 
 *Note:* The current implementation is not deterministic: if the function is called twice with the same XmlML document as input, it will create every time a new XDM document node. That means that `mlml:doc($xmlml) is mlml:doc($xmlml)` will always be `false`.
 
+
+
 ### Function `mlml:as-node`
 
 Converts one or more XmlML nodes provided as argument `$nodes` to equivalent XDM nodes. 
@@ -205,6 +207,8 @@ Some parser features are relative to features of Xerces which is regularly used 
 * Default: detected by underlying Xerces configuration
 
 Configures if text nodes which contains only whitespace characters (`x9`, `x10`, `x13`, `x20`) should be treated as regular text nodes (`<text>`) or ignorable whitespace (`<ws>`). Note that text nodes which are descendants of an element which are marked with `@xml:space='preserve'` are never treated as ignorable whitespace. 
+
+Meaning of the values:
 
 * `all` → any whitespace node are treated as ignorable whitespace
 * `ignoreable` → only whitespace nodes that are children of an element that has a DTD content model that prevents text content are treated as ignoreable whitespace.
@@ -339,18 +343,20 @@ Line feeds are represented with different characters on different systems. In XM
 |---|---|
 | `n` | `xA` |
 | `r` | `xD` |
-| `rn` | `xD``xA` |
+| `rn` | `xD` `xA` |
 
 The choosen line feed format is detected by the content, not by the environment system. For the unusual case that a document contains line feeds in different formats the `<nl>` element is allowed to overwrite the document line feed format by an own `line-feed-format` attribute.  
 
-
-### Non-relevant Whitespace
+### Whitespace
 
 The following characters are meant when we are talking about whitespace:
 
 * Space (`x20`)
 * Tabulator (`x9`)
-* Line feed (`xA`, `xD` or `xD``xA`)
+* Line feed (`xA`, `xD` or `xD` `xA`)
+
+#### Non-relevant Whitespace
+
 
 The XML syntax allows at several places whitespace which is not represented in the XDM tree. 
 
@@ -395,6 +401,12 @@ That would be the X(ml)² representation of the above document:
     </element>
 </document>
 ```
+
+#### Line feed representation
+
+Any line feed of the unparsed document is represented in the X(ml)² tree as `<nl>` or as `<ws nl="">`, regardless of whether it is relevant for the XDM tree or not - whereby the latter is of course reserved for non-relevant line feeds. A `<nl>` represents always one or more (with `amount=""`) generic line feeds, regardless of the [line feed format](./#line_feed_format). As described above, with `<nl line-feed-format="n|r|rn">` the line feed format can deviat from the document format.
+
+Read more about relevant line feeds in [Text Nodes](./#text_nodes)
 
 ### Elements
 
@@ -458,7 +470,7 @@ Element in the X(ml)² representation:
 </element>
 ```
 
-In the most other cases the end tag can be derived by the element name. Only if the element name has a whitespace suffix must this be represented. Therefor the `<element>` can have a `<close-tag-space>` as last child which contains exactly one `<ws>` element. 
+In the most other cases the end tag can be derived by the element name. Only if the element name has a whitespace suffix, this must be represented. Therefor the `<element>` can have a `<close-tag-space>` as last child which contains exactly one `<ws>` element. 
 
 Origin XML:
 
