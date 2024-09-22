@@ -670,7 +670,7 @@ Origin XML:
 </root>
 ```
 
-Representation of the root element in the X(ml)²:
+Representation of the root element in the X(ml)² tree:
 
 ```xml
 <element xmlns:nk="http://www.nkutsche.com"
@@ -721,7 +721,7 @@ Origin XML:
 <root><child/><child/></root>
 ```
 
-Representation of the root element in the X(ml)²:
+Representation of the root element in the X(ml)² tree:
 
 ```xml
 <element>
@@ -769,7 +769,7 @@ Origin XML:
 </root>
 ```
 
-Representation of the text node in the X(ml)²:
+Representation of the text node in the X(ml)² tree:
 
 ```xml
 <text>
@@ -806,7 +806,7 @@ The charachteristics of those entities are
 * they have only a single character as replacement. 
 * they are referincing the character by a unicode codepoint 
 *   either with a hexadecimal value or with a decimal value. 
-* the (hexa)decimal value can mean the same thing in different forms (`&#x000A;`, `&#xA;`, `&#10;`) 
+* the (hexa)decimal value can mean the same thing in different forms (`&#xA;`, `&#x000a;`, `&#10;`) 
 
 Sample:
 
@@ -814,7 +814,7 @@ Sample:
 <root>&#x20;&#x0020;&#32;</root>
 ```
 
-Representation of the text node in the X(ml)²:
+Representation of the text node in the X(ml)² tree:
 
 ```xml
 <text>
@@ -845,7 +845,7 @@ Sample:
 <root>&gt;&lt;</root>
 ```
 
-Representation of the text node in the X(ml)²:
+Representation of the text node in the X(ml)² tree:
 
 ```xml
 <text>
@@ -889,7 +889,7 @@ Sample:
 <root>&entity-name;</root>
 ```
 
-Representation of the text node in the X(ml)²:
+Representation of the text node in the X(ml)² tree:
 
 ```xml
 <text>
@@ -1015,7 +1015,9 @@ Other type of nodes are comments and processing instructions. Let's show just so
 Sample:
 
 ```xml
-<!-- comment content with some code <code> -->
+<!-- comment content with some code 
+    <code> 
+-->
 <root/>
 ```
 
