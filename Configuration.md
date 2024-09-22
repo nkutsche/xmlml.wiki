@@ -90,7 +90,7 @@ If the value of the feature `$mlml:IGNORE-INLINE-DTD-PIS` is `true` these PIs ar
 * Type: `function($result as element(mlml:document)) as element()*`
 * Default: #unset
 
-If set the value must be a function which expects a provisional result of the parsing process as first argument. The function may return additional XmlML elements who's content model should be treated as structured (not mixed-content). This feature is used to overwrite the default detection of whitespace stripping (see [mlml:STRIP-WHITESPACE](https://github.com/nkutsche/xmlml/wiki#mlmlstrip-whitespace)).
+If set the value must be a function which expects a provisional result of the parsing process as first argument. The function may return additional XmlML elements who's content model should be treated as structured (not mixed-content). This feature is used to overwrite the default detection of whitespace stripping (see [mlml:STRIP-WHITESPACE](#mlmlstrip-whitespace)).
 
 *Note:* the returned XmlML elements *must* be the origin instances of the elements. Copy of elements as results are ignored.
 
