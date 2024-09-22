@@ -6,7 +6,7 @@ The root element `document` represents the document node of the XML document. It
 |---|---|---|
 | `document-uri` | no | The origin URI which was provided to the parser to parse the document. |
 | `id` | yes | An ID which is unique for the `document-uri` (see above) in the current XSLT process. The ID can be used to detect identity of two documents. |
-| `xml:base` | no | This is the BaseURI of the document, provided by the URI Resolver (see [mlml:URI_RESOLVER](./#mlmluri_resolver)). By default this is equal to the `document-uri` attribute. |
+| `xml:base` | no | This is the BaseURI of the document, provided by the URI Resolver (see [mlml:URI_RESOLVER](../Configuration#mlmluri_resolver)). By default this is equal to the `document-uri` attribute. |
 | `line-feed-format` | no | Specifies the line feed format of the serialized document. Allowed values are `n`, `r` and `rn`. |
 
 ### Line feed format
@@ -172,9 +172,9 @@ The attribute `space` provides the information about whitespace handling of the 
 
 The X(ml)² parser detects the whitespace handling on several criteria:
 
-1. The feature [mlml:CUSTOM-STRUCTUR-ELEMENTS](./#mlmlcustom-structur-elements)
+1. The feature [mlml:CUSTOM-STRUCTUR-ELEMENTS](../Configuration#mlmlcustom-structur-elements)
 1. The `xml:space` attribute
-1. The feature [mlml:STRIP-WHITESPACE](./#mlmlstrip-whitespace)
+1. The feature [mlml:STRIP-WHITESPACE](../Configuration#mlmlstrip-whitespace)
 1. The DTD content model of the element (is `#PCDATA` allowed?)
 
 ### Start tag area
