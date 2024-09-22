@@ -25,7 +25,7 @@ The following namespaces binding was used:
 
 Parses an XML file provided by `$href` argument and returns the `mlml:document` root element of the corresponding X(ML)² tree.
 
-With an optional second argument `$config` a configuration map can be provided. See [Configuration section](https://github.com/nkutsche/xmlml/wiki#configuration) for more details. If the second argument is ommitted the default config is detected. Providing an empty map (`map{}`) has the same effect.
+With an optional second argument `$config` a configuration map can be provided. See on the [Configuration page](../Configuration) for more details. If the second argument is ommitted the default config is detected. Providing an empty map (`map{}`) has the same effect.
 
 ## Function `mlml:doc`
 
@@ -55,5 +55,5 @@ Parses a DTD file provided by `$href` argument and returns a tree describing the
 
 The second argument `$pubId` can be used to provide a public identifier. A configured entity resolver may use the public identifier for lookup of the effective resource of the DTD file.
 
-With an optional third argument `$config` a configuration map can be provided. See [Configuration section](https://github.com/nkutsche/xmlml/wiki#configuration) for more details. If the third argument is ommitted the default config is detected. Providing an empty map (`map{}`) has the same effect.
+With an optional third argument `$config` a configuration map can be provided. See on the [Configuration page](../Configuration) for more details. If the third argument is ommitted the default config is detected. Providing an empty map (`map{}`) has the same effect.
 
