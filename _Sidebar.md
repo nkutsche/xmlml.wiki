@@ -1,4 +1,5 @@
 
+- [[Home]]
 - [[Integration]]
 - [[Function API]]
 - [[Configuration]]
