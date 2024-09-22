@@ -78,9 +78,9 @@ That would be the X(ml)² representation of the above document:
 
 ### Line feed representation
 
-Any line feed of the unparsed document is represented in the X(ml)² tree as `<nl>` or as `<ws nl="">`, regardless of whether it is relevant for the XDM tree or not - whereby the latter is of course reserved for non-relevant line feeds. A `<nl>` represents always one or more (with `amount=""`) generic line feeds, regardless of the [line feed format](./#line_feed_format). As described above, with `<nl line-feed-format="n|r|rn">` the line feed format can deviat from the document format.
+Any line feed of the unparsed document is represented in the X(ml)² tree as `<nl>` or as `<ws nl="">`, regardless of whether it is relevant for the XDM tree or not - whereby the latter is of course reserved for non-relevant line feeds. A `<nl>` represents always one or more (with `amount=""`) generic line feeds, regardless of the [line feed format](#line-feed-format). As described above, with `<nl line-feed-format="n|r|rn">` the line feed format can deviat from the document format.
 
-Read more about relevant line feeds in [Text Nodes](./#text_nodes)
+Read more about relevant line feeds in [Text Nodes](#text-nodes)
 
 ### Elements
 
@@ -168,7 +168,7 @@ Element in the X(ml)² representation:
 
 Any child nodes of the element (this excludes attribute and namespace nodes) are wrapped into a `content` element.
 
-The attribute `space` provides the information about whitespace handling of the child text nodes. If the value is `preserve` the whitespace in the content must be represented as text nodes. If the value is `skip` the whitespace is converted to [non-relevant whitespace](./#non-relevant_whitespace).
+The attribute `space` provides the information about whitespace handling of the child text nodes. If the value is `preserve` the whitespace in the content must be represented as text nodes. If the value is `skip` the whitespace is converted to [non-relevant whitespace](#non-relevant-whitespace).
 
 The X(ml)² parser detects the whitespace handling on several criteria:
 
@@ -250,7 +250,7 @@ Remarkable:
 
 The element `<data>` as content of `<value>` represents character data of the value who are representing them self.
 
-`<data>` can be mixed in any order with `<nl>` and `<entity>`. Read more about their concepts below in the sections [text nodes](./#text_nodes) and [entities](./#entities).
+`<data>` can be mixed in any order with `<nl>` and `<entity>`. Read more about their concepts below in the sections [text nodes](#text-nodes) and [entities](#entities).
 
 ### Default Attributes
 
@@ -431,9 +431,9 @@ Remarkable:
 A text node is represented as `<text>`. In XDM, a text node is a single closed object but in the unparsed XML syntax a text node can be a composition of character data, entities, CDATA sections and line feeds. To represent this in X(ml)² the `<text>` contains a mix of:
 
 * `<data>` for normal character data
-* `<nl>` for line feeds (described in [Whitespace](./#Whitespace))
+* `<nl>` for line feeds (described in [Whitespace](#Whitespace))
 * `<cdata-section>` for CDATA sections
-* `<entity>` for entities (described in [Entities](./#Entities))
+* `<entity>` for entities (described in [Entities](#Entities))
 
 Origin XML:
 
@@ -462,7 +462,7 @@ Remarkable:
 
 * In opposite of the line feed, the other whitespace is represented as regular character data (`<data>`).
 * The CDATA section contains also `<data>` as it may contain also line feeds which would be represented also as `<nl>`.
-* The representation of the entity is described in [Entities](./#Entities).
+* The representation of the entity is described in [Entities](#Entities).
 
 ## Entities
 
