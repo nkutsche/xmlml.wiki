@@ -5,7 +5,7 @@
 - [[Configuration]]
 - [[Structure Details and More Samples]]
 
-### Conformance
+#### Conformance
 
 - [QT3TS Conformance](https://github.com/nkutsche/xmlml/wiki/QT3TS_Conformance)
    - [Functions](https://github.com/nkutsche/xmlml/wiki/QT3TS_Conformance-fn)
