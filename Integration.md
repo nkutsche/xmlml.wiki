@@ -40,7 +40,15 @@ Add to your Maven pom.xml:
 
 ## Usage without Maven
 
-TODO
+You can download the zip package *xmlml-...-lib.zip* from the [release page of this project](https://github.com/nkutsche/xmlml/releases). The zip package includes
+
+* all required jar files
+* a Saxon 12
+* a matching XSLT Package Handler
+
+Add all the contained jars to your Java classpath.
+
+There is a another ZIP package *xmlml-...-sample.zip* that includes an executable sample inclusive an XSLT script which demonstrates some use cases of using the X(ml)² library. 
 
 ## Saxon Setup
 
@@ -59,4 +67,12 @@ Add to your Main stylesheet the following on top level:
 
 ```xml
 <xsl:use-package name="http://www.nkutsche.com/xmlml" package-version="*"/>
+```
+
+### Usage of XPath Module
+
+In case you want to use the [XPath evaluation module](./XPath-Function-API), you have to add an addition `xsl:use-package`:
+
+```xml
+<xsl:use-package name="http://www.nkutsche.com/xmlml/xpath" package-version="*"/>
 ```
