@@ -118,7 +118,11 @@ An XNode `XN` can be converted to an XDM node `DN(XN)` by the following rules:
             1. otherwise the value of `codepoint` is `P`
         1. the sub value of `<cdata-section>` (only available in `<text>` or `<entity>`) is determinated by its content (by this rules starting at 3.1.)
 
-### XPath Navigation on XNodes
+### XPath Evaluation Rules of XNodes
+
+For the XPath evaluation of XNodes the following rules  must be applied to get standard conform evaluation results.
+
+#### XPath Navigation on XNodes
 
 For the XPath evaluation it is required to navigate through the X(ml)² tree with the same rules as it would be an equivalent XDM document.
 
@@ -130,27 +134,30 @@ This works by adaption of the XPath axes:
 * *Child Sub XNodes* of XNode `XN`
     * are on the `child` axis of `XN`
     * are siblings in that order as they occur in the X(ml)² tree
+* Any other axis can be derived by combining the adapted axis above.
     
-### Name of XNodes
+#### Name of XNodes
 
 In case of the XPath evaluation requires the name of an XNode it is converted to an XDM node by [the rules above](#converting-xnodes-to-xdm-nodes). The name of this XDM node is the name of the XNode.
 
-### Atomization of XNodes
+#### Atomization of XNodes
 
 In case of the XPath evaluation requires the atomization of an XNode it is converted to an XDM node by [the rules above](#converting-xnodes-to-xdm-nodes). The atomization of this XDM node is the result of the atomization of the XNode.
 
-### Document Order
+**Note:** the X(ml)² XPath Engine ist not schema-aware. The atomized values are always untyped.
+
+#### Document Order
 
 The document order of the XNodes is equal to the order they occur in the X(ml)² tree.
 
-### Identity of XNodes
+#### Identity of XNodes
 
 Two XNodes are identical if
 
 * both are `<document>`s and they have equal `id`-attributes *OR*
 * they are descendants of identical `<document>`s and the same number of preceding XNodes. 
 
-### Base URI of XNodes
+#### Base URI of XNodes
 
 The base URI of XNodes can be specified by `xml:base` attributes in the X(ml)² tree. It is inherited to all descandent XNodes.
 
