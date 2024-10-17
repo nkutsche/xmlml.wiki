@@ -2,7 +2,7 @@
 
 The X(ML)² - or XmlML - structure enables to work on an XML document nodes (XDM tree) but also enables to reconstruct each character of the origin XML syntax. 
 
-The project provides an XML parser, serializer and XDM tree converter as XSLT function library.
+The project provides an XML parser, serializer and XDM tree converter and an XPath evaluation engine as XSLT function library.
 
 ## Sample
 
@@ -13,7 +13,7 @@ The project provides an XML parser, serializer and XDM tree converter as XSLT fu
 </foo>
 ```
 
-The above XML is parsed to the following XmlML tree:
+The above XML is parsed to the following X(ml)² tree:
 
 ```xml
 <document xmlns="http://www.nkutsche.com/xmlml" line-feed-format="n">
