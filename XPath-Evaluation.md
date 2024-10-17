@@ -25,7 +25,7 @@ The function get's an XPath expression (`$xpath`) and evaluates it in the contex
 
 ## XPath Evaluation for XNodes
 
-The special feature of the XPath evaluation in the X(ml)² XPath module is that nodes are represented in any case as XNodes (see [[Concepts]]). That means that a node context has to be provided as XNode and if the evaluation result is a node it will returned as XNode. The same applies to all provided variable values.
+The special feature of the XPath evaluation in the X(ml)² XPath module is that nodes are represented in any case as XNodes (see [General Concepts](./Structure-Details-and-More-Samples#general-concepts)). That means that a node context has to be provided as XNode and if the evaluation result is a node it will returned as XNode. The same applies to all provided variable values.
 
 To achive that the evaluation in the convext of an XNode is XPath conform the following rules are applied. 
 
