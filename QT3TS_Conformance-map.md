@@ -20,5 +20,5 @@ The following table lists all test case (of the given test group) that are marke
 
 | Test-ID | Description | Ignore Reason Code |
 | --- | --- | --- |
-| `map-for-each-017` | Convert a map to XML | RES-XP3-1 |
+| `map-for-each-017` | Convert a map to XML | `RES-XP3-1` |
 
