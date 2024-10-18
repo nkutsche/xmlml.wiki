@@ -122,19 +122,23 @@ An XNode `XN` can be converted to an XDM node `DN(XN)` by the following rules:
 
 For the XPath evaluation of XNodes the following rules  must be applied to get standard conform evaluation results.
 
-#### XPath Navigation on XNodes
+### Navigation on XNodes
 
 For the XPath evaluation it is required to navigate through the X(ml)² tree with the same rules as it would be an equivalent XDM document.
 
 This works by adaption of the XPath axes:
 
-* An XNode is the parent of all *Sub XNodes*.
+* An XNode is on the `parent` axis of all *Sub XNodes*.
 * *Attribute Sub XNodes* of XNode `XN` can be selected only by the `attribute` axis starting from `XN`.
 * *Namespace Sub XNodes* of XNode `XN` can be selected only by the `namespace` axis starting from `XN`.
 * *Child Sub XNodes* of XNode `XN`
     * are on the `child` axis of `XN`
     * are siblings in that order as they occur in the X(ml)² tree
-* Any other axis can be derived by combining the adapted axis above.
+* Any other axis can be derived from that adapted axes (e.g. `ancestor` are the recursive usage of the `parent` axis).
+    
+### Node type of XNodes
+
+XNode are selected by their [associated type](#xnodes-and-their-type-association). 
     
 #### Name of XNodes
 
@@ -160,6 +164,12 @@ Two XNodes are identical if
 #### Base URI of XNodes
 
 The base URI of XNodes can be specified by `xml:base` attributes in the X(ml)² tree. It is inherited to all descandent XNodes.
+
+### Other Resources
+
+By using the functions `fn:doc`, `fn:collection`, `fn:parse-xml` or `fn:parse-xml-fragment` the requested XML resources or input XML code are parsed to X(ml)² trees and the result is one (or more) `<document>`s.
+
+In case of generating nodes by `fn:transform` the result will be XNodes.  
 
 ------------------
 
