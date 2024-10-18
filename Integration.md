@@ -22,18 +22,6 @@ Add to your Maven pom.xml:
     </dependency>
 </dependencies>
 
-[...]
-    
-<repositories>
-    [...]
-    <repository>
-        <id>d2t-nexus-public</id>
-        <url>https://repo.data2type.de/repository/maven-public/</url>
-        <releases>
-            <enabled>true</enabled>
-        </releases>
-    </repository>
-</repositories>
 ```
 
 **IMPORTANT:** Replace `XXX` with `100`, `110` or `120` depending on if you use Saxon 10.x, 11.x or 12.x in your project.
@@ -69,9 +57,11 @@ Add to your Main stylesheet the following on top level:
 <xsl:use-package name="http://www.nkutsche.com/xmlml" package-version="*"/>
 ```
 
+On the [[Function API]] page you will find the available functions provided by this package.
+
 ### Usage of XPath Module
 
-In case you want to use the [XPath evaluation module](./XPath-Function-API), you have to add an addition `xsl:use-package`:
+In case you want to use the [XPath evaluation module](./XPath-Evaluation), you have to add an addition `xsl:use-package`:
 
 ```xml
 <xsl:use-package name="http://www.nkutsche.com/xmlml/xpath" package-version="*"/>
