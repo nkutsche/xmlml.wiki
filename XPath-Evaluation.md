@@ -7,7 +7,7 @@ The following functions are provided by the XSLT Package of the X(ML)² XPath Mo
 ```xquery
 
 mlmlp:xpath-evaluate($context as item()?, $xpath as xs:string) as item()*
-mlmlp:xpath-evaluate($context as item()?, $xpath as xs:string, $static-context as map(*)) as item()*
+mlmlp:xpath-evaluate($context as item()?, $xpath as xs:string, $execution-context as map(*)) as item()*
 ```
 
 The following namespaces binding was used:
@@ -20,7 +20,7 @@ The following namespaces binding was used:
 
 ### Function `mlmlp:xpath-evaluate`
 
-The function get's an XPath expression (`$xpath`) and evaluates it in the context of an item (`$context`) or an empty sequence. The return value is the evaluation result.
+The function get's an XPath expression (`$xpath`) and evaluates it in the context of an item (`$context`) or an empty sequence. The return value is the evaluation result. The `$execution-context` is passed through the underline `xpe:xpath-evaluate` function (see [XPath evaluation in the XPath model project](https://github.com/nkutsche/xpath-model/wiki/API#xpath-evaluation-functions)). The description of the expected map and the functionality of its entries can be found in the [XPath model documentation](https://github.com/nkutsche/xpath-model/wiki/XPath-Evaluation#execution-context).
 
 
 ## XPath Evaluation for XNodes
